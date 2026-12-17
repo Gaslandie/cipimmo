@@ -10,32 +10,24 @@ export default function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     return (
         <>
-            <header className="header style-default header-fixed">
-                <div className="tf-container w-xxl">
-                    <div className="row">
-                        <div className="col-12">
-                            <div className="header-inner">
-                                <Link href="/" className="site-logo" aria-label="CIP IMMO, accueil">
-                                    <BrandLogo priority />
-                                </Link>
-                                <Nav />
-                                <button
-                                    type="button"
-                                    className="mobile-button d-xl-none"
-                                    onClick={() => setIsMenuOpen(true)}
-                                    aria-label="Ouvrir le menu"
-                                    aria-expanded={isMenuOpen}
-                                    aria-controls="cip-immo-mobile-menu"
-                                >
-                                    <span className="burger" aria-hidden="true">
-                                        <span></span>
-                                        <span></span>
-                                        <span></span>
-                                    </span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+            <header className="cip-header">
+                <div className="cip-container">
+                    <Link href="/" className="cip-logo" aria-label="CIP IMMO, accueil">
+                        <BrandLogo priority />
+                    </Link>
+                    <Nav />
+                    <button
+                        type="button"
+                        className="cip-menu-button"
+                        onClick={() => setIsMenuOpen(true)}
+                        aria-label="Ouvrir le menu"
+                        aria-expanded={isMenuOpen}
+                        aria-controls="cip-immo-mobile-menu"
+                    >
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                            <path d="M3 6h18M3 12h18M3 18h18" />
+                        </svg>
+                    </button>
                 </div>
             </header>
             <div className="mobile-nav-wrap" id="cip-immo-mobile-menu">

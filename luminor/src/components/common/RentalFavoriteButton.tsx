@@ -61,8 +61,9 @@ export function RentalFavoriteButton({ rental }: { rental: Rental }) {
     return <button type="button" className="rental-favorite-button" aria-pressed={selected} disabled={!ready}
         aria-label={`${selected ? "Retirer des favoris" : "Garder dans mes favoris"} : ${rental.title}, référence ${rental.slug}`}
         onClick={() => toggle(rental.slug)}>
-        <span aria-hidden="true">{selected ? "♥" : "♡"}</span>
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill={selected ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+            <path d="M12 21C10 19 2 14 2 8.6a5.4 5.4 0 0 1 10-3 5.4 5.4 0 0 1 10 3C22 14 14 19 12 21Z" />
+        </svg>
         <span className="rental-action-label">{selected ? "Retirer des favoris" : "Garder dans mes favoris"}</span>
     </button>;
 }
-

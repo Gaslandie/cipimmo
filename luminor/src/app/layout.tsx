@@ -1,4 +1,4 @@
-import { Manrope } from "next/font/google";
+import { Manrope, Source_Serif_4 } from "next/font/google";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -13,6 +13,11 @@ import { siteStructuredData } from "@/data/structuredData";
 
 const manrope = Manrope({
     variable: "--font-manrope",
+    subsets: ["latin"],
+});
+
+const display = Source_Serif_4({
+    variable: "--font-display",
     subsets: ["latin"],
 });
 
@@ -36,7 +41,7 @@ export default function RootLayout({
 }) {
     return (
         <html lang="fr">
-            <body className={manrope.variable}>
+            <body className={`${manrope.variable} ${display.variable}`}>
                 <StructuredData id="cip-site-data" data={siteStructuredData()} />
                 <RentalFavoritesProvider><div id="wrapper">{children}</div></RentalFavoritesProvider>
                 <ClientScripts />

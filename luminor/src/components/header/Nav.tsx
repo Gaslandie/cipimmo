@@ -1,110 +1,28 @@
 import { menuItems } from "@/data/menu";
 import Link from "next/link";
-import React, { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { useFavorites } from "../common/RentalFavoriteButton";
 
 export default function Nav() {
     const pathname = usePathname().replace(/\/$/, "") || "/";
-    useEffect(() => {
-        const preventDefault = () => {
-            document.querySelectorAll(".link-no-action").forEach((element) => {
-                element.addEventListener("click", (e) => {
-                    e.preventDefault();
-                });
-            });
-        };
-        preventDefault();
-    }, []);
-
-    const currentGroup = [pathname.split("/")[1]];
-
+    const { slugs } = useFavorites();
     return (
-        <div>
-            <nav className="main-menu">
-                <ul className="navigation">
-                    {menuItems.map((item, index) => (
-                        <li
-                            key={index}
-                            className={`text-menu ${
-                                item.links && item.links.length > 0
-                                    ? "has-child"
-                                    : ""
-                            } ${
-                                item.href === pathname ||
-                                item.links &&
-                                item.links.some((el) => {
-                                    if (!el.href) return false;
-                                    const target = el.href.split("/")[1];
-                                    return currentGroup.includes(target);
-                                })
-                                    ? "current-menu"
-                                    : ""
-                            }`}
-                        >
-                            {item.href ? (
-                                <Link
-                                    href={item.href}
-                                    className="splitting toggle"
-                                    aria-current={item.href === pathname ? "page" : undefined}
-                                >
-                                    <span className="text" data-splitting>
-                                        {item.title}
-                                    </span>
-                                    <span className="text" data-splitting aria-hidden="true">
-                                        {item.title}
-                                    </span>
-                                </Link>
-                            ) : (
-                                <Link
-                                    href="#"
-                                    className="link-no-action toggle splitting"
-                                >
-                                    <span className="text" data-splitting>
-                                        {item.title}
-                                    </span>
-                                    <span className="text" data-splitting aria-hidden="true">
-                                        {item.title}
-                                    </span>
-                                </Link>
-                            )}
-                            {item.links.length > 0 && (
-                                <ul className="submenu">
-                                    {item.links.map((link, linkIndex) => (
-                                        <li
-                                            key={linkIndex}
-                                            className={`${
-                                                link.href &&
-                                                currentGroup.includes(link.href.split("/")[1])
-                                                    ? "current-item"
-                                                    : ""
-                                            }`}
-                                        >
-                                            {link.href ? (
-                                                <Link href={link.href}>
-                                                    {link.label}
-                                                </Link>
-                                            ) : (
-                                                <span>{link.label}</span>
-                                            )}
-                                            {link.sub && link.sub.length > 0 && (
-                                                <ul className="submenu">
-                                                    {link.sub.map((subLink, subIndex) => (
-                                                        <li key={subIndex}>
-                                                            <Link href={subLink.href}>
-                                                                {subLink.label}
-                                                            </Link>
-                                                        </li>
-                                                    ))}
-                                                </ul>
-                                            )}
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </li>
-                    ))}
-                </ul>
-            </nav>
-        </div>
+        <nav className="cip-nav" aria-label="Navigation principale">
+            {menuItems.map(({ href, title }) => {
+                if (!href) return null;
+                const favorites = href === "/favoris";
+                const contact = href === "/contacts";
+                return (
+                    <Link key={href} href={href} aria-current={href === pathname ? "page" : undefined}
+                        className={favorites ? "cip-saved" : contact ? "cip-contact" : "cip-nav-link"}
+                        aria-label={favorites ? `Mes favoris (${slugs.length})` : undefined}>
+                        {favorites && <i className="icon-Heart" aria-hidden="true" />}
+                        {contact && <i className="icon-PhoneCall" aria-hidden="true" />}
+                        <span>{title}</span>
+                        {favorites && slugs.length > 0 && <small>{slugs.length}</small>}
+                    </Link>
+                );
+            })}
+        </nav>
     );
 }

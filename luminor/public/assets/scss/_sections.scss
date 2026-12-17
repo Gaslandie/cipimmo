@@ -1,74 +1,5 @@
 @use "./abstracts/index" as *;
 
-.page-title.style-1.home-search-hero {
-    @include res(md) {
-        isolation: isolate;
-        padding-bottom: 24px;
-
-        > .thumbs {
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-
-            &::after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                z-index: 1;
-                background: rgba(0, 0, 0, 0.55);
-                pointer-events: none;
-            }
-
-            .swiper,
-            .swiper-wrapper,
-            .swiper-slide,
-            .slide-inner,
-            img {
-                height: 100%;
-            }
-        }
-        .content {
-            position: relative;
-            padding-top: 24px;
-            margin-bottom: 24px;
-            gap: 0;
-            align-items: center;
-            text-align: center;
-        }
-        .title {
-            font-size: clamp(16px, 4.4vw, 28px);
-            line-height: 1.2;
-            margin: 0;
-            color: #fff;
-            letter-spacing: -0.5px;
-            white-space: nowrap;
-        }
-        .flat-tab-form {
-            margin-top: 0;
-        }
-    }
-}
-
-.home-rentals {
-    @include res(md, min) {
-        padding-top: 48px !important;
-    }
-    @include res(md) {
-        padding-top: 32px !important;
-
-        .heading-section {
-            margin-bottom: 24px;
-        }
-        .heading-section .sub {
-            color: #555;
-        }
-        .heading-section h3 {
-            font-size: 28px;
-            line-height: 1.2;
-        }
-    }
-}
-
 .page-title {
     position: relative;
     z-index: 99;
@@ -1102,39 +1033,6 @@
     }
 }
 
-.rental-destinations {
-    .wrap-location, .destination-row, .destination-strip, .location-item {
-        min-width: 0;
-        max-width: 100%;
-    }
-    .destination-strip {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 30px;
-    }
-    .location-item .content { overflow-wrap: anywhere; }
-    .location-item .img-style { display: block; width: 100%; }
-    .destination-scroll-hint { display: none; }
-
-    @media (max-width: 767px) {
-        .destination-row { grid-template-columns: minmax(0, 1fr); }
-        .destination-scroll-hint { display: block; margin-bottom: 16px; }
-        .destination-strip {
-            display: flex;
-            gap: 16px;
-            overflow-x: auto;
-            overscroll-behavior-x: contain;
-            scroll-snap-type: x proximity;
-            padding: 4px 0 12px;
-            .location-item {
-                flex: 0 0 82%;
-                width: 82%;
-                scroll-snap-align: start;
-            }
-        }
-    }
-}
-
 .section-location-1 {
     background-color: var(--Text-primary);
 }
@@ -1512,69 +1410,6 @@
     }
 }
 
-// CIP rental catalogue: retain the template layout with consistent photo frames.
-.cip-rentals {
-    @include res(lg) {
-        .rental-filter-panel {
-            display: none;
-
-            &.is-open {
-                display: block;
-            }
-        }
-    }
-    select.nice-select {
-        float: none;
-        cursor: pointer;
-        appearance: none;
-        height: 50px;
-        padding: 0 38px 0 16px;
-        border: 1px solid var(--Line);
-        border-radius: 6px;
-        background: var(--White) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23063569' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 14px center;
-        color: var(--Text-primary);
-        font-size: 15px;
-    }
-    .btn-layout, .tab-link, .rental-reset {
-        background: transparent;
-        color: var(--Text-primary);
-    }
-    .tab-link { width: 100%; }
-    .right { max-width: 344px; min-width: 0; }
-    .right .group-layout { flex-shrink: 0; }
-    .right .list-sort { width: 200px; min-width: 0; flex-shrink: 1; }
-    .btn-layout { width: 40px; height: 44px; padding: 0; }
-    .rental-reset { text-decoration: underline; }
-    #rental-results { scroll-margin-top: 120px; }
-    .rental-results-layout { row-gap: 40px; }
-    .card-house .img-style {
-        display: block;
-        aspect-ratio: 410 / 308;
-        > img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            object-fit: cover;
-        }
-    }
-    .card-house .info { flex-wrap: wrap; }
-    .wishlist button[aria-pressed="true"] { color: #063569; background: #f2b900; }
-    button:focus-visible, select:focus-visible { outline: 2px solid #063569; outline-offset: 3px; }
-}
-.cip-rentals .wishlist > button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 4px;
-    background: var(--White);
-    color: var(--Text-primary);
-    font-size: 20px;
-}
-
 // Shared rental information and controls; keep the Luminor colours and typography.
 .rental-skip-link {
     position: fixed; top: 8px; left: 8px; z-index: 100000;
@@ -1587,44 +1422,21 @@
     outline: 3px solid #063569; outline-offset: 4px;
     box-shadow: 0 0 0 3px #fff; transition: none;
 }
-.home-search-hero .sw-button:focus-visible { opacity: 1; margin: 0; }
 .overlay-link:focus-visible { outline-offset: -5px; box-shadow: inset 0 0 0 2px #fff; }
 .section-process .heading-section .sub, .section-agents .heading-section .sub { color: #526571; }
 .process-select { display: block; width: 100%; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; }
-.rental-home-search {
-    position: relative; padding: 24px; border-radius: 12px; background: #fff; color: #16324e;
-    .rental-search-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 20px; align-items: end; }
-    label { display: block; margin-bottom: 8px; font-weight: 600; }
-    select, input { width: 100%; min-width: 0; height: 50px; padding: 10px 12px; border: 1px solid #84909c; border-radius: 6px; background: #fff; color: #16324e; font: inherit; }
-    .rental-search-help { margin-top: 12px; font-size: 14px; color: #475569; }
-    summary { cursor: pointer; padding: 12px 0; min-height: 44px; font-weight: 600; list-style: disclosure-closed inside; }
-    details[open] summary { list-style-type: disclosure-open; }
-    .rental-more-filters .rental-search-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    @media (max-width: 991px) { .rental-search-fields, .rental-more-filters .rental-search-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 575px) { padding: 20px; .rental-search-fields, .rental-more-filters .rental-search-fields { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
-}
 .rental-budget-fields {
     display: grid; gap: 12px; min-width: 0;
     label { display: block; margin-bottom: 8px; font-weight: 600; color: #16324e; }
     input, select { width: 100%; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid #84909c; border-radius: 6px; background: #fff; color: #16324e; font: inherit; }
     p { font-size: 14px; line-height: 1.5; color: #475569; }
 }
-.rental-home-search .rental-search-fields { align-items: start; }
-.rental-home-search .rental-search-fields > button { align-self: center; }
-.rental-shortcuts, .rental-destination-counts {
-    display: flex; flex-wrap: wrap; gap: 10px;
-    a { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 44px; padding: 10px 14px; border: 1px solid #84909c; border-radius: 8px; background: #f4f7fa; color: #16324e; }
-    a:hover { background: #e7eef5; }
-}
-.rental-shortcuts { margin-top: 16px; p { width: 100%; color: #16324e; font-weight: 600; } }
-.rental-destination-counts { justify-content: center; }
-.rental-destination-note { text-align: center; margin: 16px 0 28px; color: #475569; }
 .rental-favorite-button {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 12px 0;
     padding: 10px 12px; border: 1px solid #84909c; border-radius: 8px; background: #fff; color: #16324e; text-align: left;
     &[aria-pressed="true"] { background: #e7eef5; border-color: #16324e; }
     &:disabled { opacity: .6; }
-    span[aria-hidden] { font-size: 24px; line-height: 1; }
+    svg { flex-shrink: 0; }
 }
 .rental-stay-form {
     fieldset { min-width: 0; }
@@ -1652,60 +1464,11 @@
     .rental-gallery-main { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; border-radius: 12px; background: #f4f7fa; }
     .rental-gallery-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
     .tf-btn { min-height: 44px; padding: 10px 14px; }
-    .rental-gallery-thumbnails { display: flex; flex-wrap: wrap; gap: 10px; }
-    .rental-gallery-thumbnails button { padding: 4px; border: 2px solid transparent; border-radius: 6px; background: #f4f7fa; &[aria-pressed="true"] { border-color: #16324e; } }
+    .rental-gallery-thumbnails { display: flex; overflow-x: auto; gap: 6px; padding: 6px; margin: -6px; }
+    .rental-gallery-thumbnails button { flex: none; padding: 2px; border: 2px solid transparent; border-radius: 6px; background: #f4f7fa; &[aria-pressed="true"] { border-color: #16324e; } }
     .rental-gallery-thumbnails img { width: 88px; height: 66px; object-fit: cover; border-radius: 3px; }
 }
 .rental-similar { border-top: 1px solid #d9e1e8; padding-top: 32px; }
-.cip-rentals .box-title .right { flex-wrap: wrap; }
-.cip-rentals .list-sort { max-width: 100%; }
-.rental-card-grid { gap: 28px; }
-.rental-card {
-    min-width: 0;
-    border: 1px solid #d9e1e8;
-    border-radius: 16px;
-    background: #fff;
-    box-shadow: 0 4px 18px #16324e0d;
-    &.card-house .content { min-width: 0; height: auto; padding: 20px; }
-    .img-style { display: block; aspect-ratio: 410 / 308; margin-bottom: 0; border-radius: 15px 15px 0 0; }
-    .img-style img { width: 100%; height: 100%; object-fit: cover; }
-    .wrap-tag { position: static; flex-wrap: wrap; }
-    .info { gap: 16px; }
-    .info li { white-space: normal; }
-    .rental-furnishing { margin-top: 12px; color: #34465a; }
-    &.style-list.v3 {
-        display: grid;
-        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-        align-items: start;
-        gap: 20px;
-        padding: 20px;
-        .wrap-img { min-width: 0; }
-        .img-style { border-radius: 12px; }
-        .content { padding: 0; }
-        @media (max-width: 767px) { grid-template-columns: minmax(0, 1fr); }
-    }
-    .rental-card-actions {
-        border-top: 1px solid #d9e1e8;
-        padding-top: 16px;
-        margin-top: 16px;
-        display: grid;
-        gap: 12px;
-        .rental-favorite-button { margin: 0; justify-content: center; }
-        .rental-contact { margin: 0; gap: 10px; }
-        .tf-btn { gap: 8px; margin: 0; }
-    }
-    @media (max-width: 767px) {
-        &.card-house .content { padding: 16px; }
-        &.style-list.v3 .content { padding: 0; }
-        .rental-card-actions {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 10px;
-            .rental-contact { display: contents; }
-            .tf-btn, .rental-favorite-button { width: 100%; min-width: 0; height: 48px; min-height: 48px; padding: 10px; }
-            .rental-action-label { display: none; }
-        }
-    }
-}
 .rental-action-icon { width: 22px; height: 22px; flex-shrink: 0; font-size: 22px; }
 .rental-availability { margin: 16px 0; font-size: 14px; color: #43536a; line-height: 1.5; }
 .rental-contact {
@@ -1729,7 +1492,6 @@
 .rental-info-list { padding-left: 24px; list-style: disc; li { list-style: disc; margin-top: 8px; } }
 .rental-demo-note { padding: 20px; border: 1px solid #b88a23; border-radius: 8px; background: #fff9e9; color: #614811; p + p { margin-top: 8px; } }
 @media (prefers-reduced-motion: reduce) {
-    .home-search-hero .img-zoom { animation: none !important; transform: none !important; }
     .rental-card *, .rental-contact * { transition: none !important; }
 }
 .rental-carousel {
@@ -1739,12 +1501,7 @@
     .swiper-button-disabled { opacity: .5; cursor: default; }
 }
 .rental-detail .properties-overview .info { gap: 20px; }
-.cip-rentals .tab-slide .tab-link { color: #34465a; min-height: 44px; }
-@media (max-width: 767px) {
-    .page-title.style-1.home-search-hero .title { white-space: normal; font-size: clamp(26px, 7vw, 34px); line-height: 1.2; }
-}
-.rental-card .tag { color: #16324e; }
-.cip-rentals .breadcrumb li, .rental-detail .breadcrumb li { color: #475569; }
+.rental-detail .breadcrumb li { color: #475569; }
 #main-content :is(.section-location, .section-about-1, .section-features-property-4, .section-testimonials, .sw-layout) .text_secondary-color-2 { color: #526171; }
 .section-features-property .property-item :is(.title, p) { color: #d1dae2; }
 .section-features-property .tab-content[hidden] { display: none; }

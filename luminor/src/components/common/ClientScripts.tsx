@@ -2,23 +2,6 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-// Sticky header
-const headerFixed2 = () => {
-    const header = document.querySelector<HTMLElement>(".header-fixed");
-    if (!header) return;
-
-    const onScroll = () => {
-        if (window.scrollY >= 10) {
-            header.classList.add("is-fixed");
-        } else {
-            header.classList.remove("is-fixed");
-        }
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-};
 
 // Animate elements when visible
 const animateImgItem = () => {
@@ -117,11 +100,9 @@ export default function ClientScripts() {
 
     // Init animations on mount
     useEffect(() => {
-        const cleanupHeader = headerFixed2();
         const cleanupImages = animateImgItem();
 
         return () => {
-            cleanupHeader?.();
             cleanupImages();
         };
     }, [pathname]);
