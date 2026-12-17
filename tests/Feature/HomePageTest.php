@@ -145,8 +145,11 @@ class HomePageTest extends TestCase
     public function test_demo_seed_refuses_production_even_when_demo_flag_is_enabled(): void
     {
         $this->app['env'] = 'production';
+
         $this->expectException(\LogicException::class);
-        $this->seed(DemoListingSeeder::class);
+        $this->expectExceptionMessage('Les logements de test sont autorisés uniquement en local ou en test');
+
+        $this->app->make(DemoListingSeeder::class)->run();
     }
 
     public function test_real_published_listing_remains_visible_when_demo_is_disabled(): void
